@@ -14,12 +14,12 @@ export const Features: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 grid-rows-auto gap-6">
           
           {/* Feature 1: Session Intelligence - Large Card */}
-          <div className="md:col-span-2 bg-slate-50 rounded-[2rem] p-8 md:p-12 transition-all hover:bg-slate-100/80 relative overflow-hidden group">
+          <div className="md:col-span-2 bg-slate-50 rounded-[2rem] p-8 md:p-12 transition-all hover:bg-slate-100/80 relative overflow-hidden group border border-slate-100">
             <div className="absolute -right-10 -top-10 text-slate-200/50 group-hover:text-slate-200 transition-colors">
                 <Brain size={200} strokeWidth={0.5} />
             </div>
             <div className="relative z-10">
-              <div className="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-brand-600 mb-8">
+              <div className="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-brand-600 mb-8 border border-slate-100">
                 <Mic size={28} />
               </div>
               <h3 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">Smart Session Intelligence</h3>
@@ -40,7 +40,7 @@ export const Features: React.FC = () => {
              <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-slate-800/50 to-slate-900 pointer-events-none"></div>
              
              <div className="relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-white mb-8 backdrop-blur-md">
+                <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-white mb-8 backdrop-blur-md border border-white/10">
                     <Video size={28} />
                 </div>
                 <h3 className="text-2xl font-bold mb-4">Teletherapy Workspace</h3>
@@ -69,7 +69,7 @@ export const Features: React.FC = () => {
 
           {/* Feature 3: Client Hub */}
           <div className="bg-white rounded-[2rem] p-8 md:p-10 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 mb-6">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 mb-6 border border-blue-100">
               <Users size={24} />
             </div>
             <h3 className="text-xl font-bold text-slate-900 mb-3">Client Hub</h3>
@@ -80,7 +80,7 @@ export const Features: React.FC = () => {
 
           {/* Feature 4: Billing */}
           <div className="bg-white rounded-[2rem] p-8 md:p-10 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center text-orange-600 mb-6">
+            <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center text-orange-600 mb-6 border border-orange-100">
               <CreditCard size={24} />
             </div>
             <h3 className="text-xl font-bold text-slate-900 mb-3">Auto-Billing</h3>
