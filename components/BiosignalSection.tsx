@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { AreaChart, Area, ResponsiveContainer, Tooltip, YAxis, CartesianGrid } from 'recharts';
-import { Watch, Activity, Zap, Moon, Heart, ChevronRight } from 'lucide-react';
+import { Watch, Activity, Zap, Moon, Heart, ChevronRight, X, BookOpen, Fingerprint, Lock } from 'lucide-react';
 
 // More granular, realistic biosignal data
 const bioData = Array.from({ length: 40 }, (_, i) => {
@@ -60,9 +60,118 @@ const CustomDarkTooltip = ({ active, payload, label }: any) => {
     return null;
   };
 
+const ScienceModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      {/* Backdrop */}
+      <div 
+        className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity" 
+        onClick={onClose}
+      ></div>
+      
+      {/* Modal Content */}
+      <div className="relative w-full max-w-2xl bg-[#0B1221] border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-fade-in-up">
+        {/* Header */}
+        <div className="p-6 border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
+            <div className="flex items-center gap-3">
+                <div className="p-2 bg-teal-500/10 rounded-lg text-teal-400">
+                    <Activity size={20} />
+                </div>
+                <div>
+                    <h3 className="text-lg font-bold text-white">Clinical Methodology</h3>
+                    <p className="text-xs text-slate-500 font-mono uppercase tracking-wider">Validation & Sources</p>
+                </div>
+            </div>
+            <button 
+                onClick={onClose} 
+                className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-full transition-all"
+            >
+                <X size={20} />
+            </button>
+        </div>
+
+        {/* Scrollable Body */}
+        <div className="p-6 sm:p-8 max-h-[70vh] overflow-y-auto custom-scrollbar">
+            <div className="space-y-8">
+                
+                {/* Section 1 */}
+                <section>
+                    <h4 className="text-teal-400 font-semibold mb-3 flex items-center gap-2 text-sm uppercase tracking-wide">
+                        <Heart size={16} /> Heart Rate Variability (HRV) Analysis
+                    </h4>
+                    <p className="text-slate-300 text-sm leading-relaxed mb-4 font-light">
+                        WarmNest utilizes the <strong>RMSSD (Root Mean Square of Successive Differences)</strong> method for HRV calculation. This is the clinically accepted standard for short-term evaluation of vagal tone and parasympathetic nervous system activity.
+                    </p>
+                    <div className="bg-slate-900/50 p-4 rounded-lg border border-white/5 text-xs text-slate-400 font-mono">
+                        Algorithm: Rolling 60s window • Sampling: 12Hz (via Optical Sensor) • Artifact Correction: Kubios-style filter
+                    </div>
+                </section>
+
+                {/* Section 2 */}
+                <section>
+                    <h4 className="text-brand-400 font-semibold mb-3 flex items-center gap-2 text-sm uppercase tracking-wide">
+                        <Fingerprint size={16} /> Galvanic Skin Response (GSR)
+                    </h4>
+                    <p className="text-slate-300 text-sm leading-relaxed mb-4 font-light">
+                        For compatible devices (e.g., Oura, specific Fitbits), we analyze electrodermal activity to detect moments of high physiological arousal (Fight or Flight). This data is cross-referenced with HRV to differentiate between "Excitement" (High HRV + High GSR) and "Stress" (Low HRV + High GSR).
+                    </p>
+                </section>
+
+                {/* Section 3: Privacy */}
+                <section>
+                    <h4 className="text-slate-200 font-semibold mb-3 flex items-center gap-2 text-sm uppercase tracking-wide">
+                        <Lock size={16} /> Data Privacy & Processing
+                    </h4>
+                    <p className="text-slate-300 text-sm leading-relaxed font-light">
+                        Raw biosignal data is processed locally on the user's device (Edge Computing) whenever possible. Only anonymized, aggregated trend data is synchronized to the therapist dashboard, ensuring compliance with GDPR and HIPAA standards.
+                    </p>
+                </section>
+
+                {/* Citations */}
+                <div className="pt-6 border-t border-white/5">
+                    <h5 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <BookOpen size={12} /> Key References
+                    </h5>
+                    <ul className="space-y-3">
+                        {[
+                            "Shaffer, F., & Ginsberg, J. P. (2017). An Overview of Heart Rate Variability Metrics and Norms. Frontiers in Public Health.",
+                            "Porges, S. W. (2011). The Polyvagal Theory: Neurophysiological Foundations of Emotions, Attachment, Communication, and Self-regulation.",
+                            "Kim, H. G., et al. (2018). Stress and Heart Rate Variability: A Meta-Analysis and Review of the Literature."
+                        ].map((ref, i) => (
+                            <li key={i} className="text-[11px] text-slate-500 pl-3 border-l-2 border-slate-700">
+                                {ref}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        {/* Footer */}
+        <div className="p-4 border-t border-white/5 bg-white/[0.02] flex justify-end">
+             <button 
+                onClick={onClose}
+                className="px-4 py-2 bg-teal-600 hover:bg-teal-500 text-white text-sm font-medium rounded-lg transition-colors shadow-lg shadow-teal-900/20"
+             >
+                Close Reference
+             </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const BiosignalSection: React.FC = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <section id="biosignal" className="py-32 bg-[#050911] text-white overflow-hidden relative selection:bg-teal-900 selection:text-teal-50">
+      
+      <ScienceModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+
       {/* Subtle Ambient Light */}
       <div className="absolute top-0 right-0 w-[1000px] h-[1000px] bg-brand-900/10 rounded-full blur-[150px] pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-teal-900/10 rounded-full blur-[150px] pointer-events-none"></div>
@@ -92,7 +201,7 @@ export const BiosignalSection: React.FC = () => {
                 { label: "Stress Index", icon: Activity, desc: "Real-time autonomic balance" },
                 { label: "Burnout Warning", icon: Zap, desc: "Predictive exhaustion alerts" }
               ].map((item, idx) => (
-                <div key={idx} className="flex items-start p-4 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition-colors group">
+                <div key={idx} className="flex items-start p-4 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition-colors group cursor-default">
                   <div className="p-2 rounded-lg bg-teal-500/10 text-teal-400 mr-4 group-hover:text-teal-300 transition-colors">
                     <item.icon size={18} />
                   </div>
@@ -104,7 +213,10 @@ export const BiosignalSection: React.FC = () => {
               ))}
             </div>
             
-            <button className="group text-sm font-medium text-teal-400 hover:text-teal-300 flex items-center transition-all">
+            <button 
+                onClick={() => setIsModalOpen(true)}
+                className="group text-sm font-medium text-teal-400 hover:text-teal-300 flex items-center transition-all px-4 py-2 -ml-4 rounded-lg hover:bg-white/5"
+            >
               Explore the science <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
@@ -135,8 +247,8 @@ export const BiosignalSection: React.FC = () => {
                 </div>
 
                 {/* Main Viz */}
-                <div className="h-64 w-full mb-10 relative z-10">
-                    <ResponsiveContainer width="100%" height="100%">
+                <div className="h-64 w-full mb-10 relative z-10" style={{ minHeight: '256px' }}>
+                    <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                         <AreaChart data={bioData}>
                         <defs>
                             <linearGradient id="bioGradientStroke" x1="0" y1="0" x2="1" y2="0">
