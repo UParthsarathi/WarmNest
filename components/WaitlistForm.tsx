@@ -1,16 +1,41 @@
 import React, { useState } from 'react';
 import { Button } from './ui/Button';
-import { Check, Star, ArrowRight } from 'lucide-react';
+import { Check, Star, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 
 export const WaitlistForm: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate API call
-    setTimeout(() => {
+    setIsLoading(true);
+    setError(null);
+
+    // Get form data safely
+    const form = e.target as HTMLFormElement;
+    const formData = {
+        full_name: (form.elements.namedItem('name') as HTMLInputElement).value,
+        email: (form.elements.namedItem('email') as HTMLInputElement).value,
+        practice: (form.elements.namedItem('practice') as HTMLInputElement).value,
+        city: (form.elements.namedItem('city') as HTMLInputElement).value,
+    };
+
+    try {
+      const { error: supabaseError } = await supabase
+        .from('waitlist')
+        .insert([formData]);
+
+      if (supabaseError) throw supabaseError;
+
       setSubmitted(true);
-    }, 800);
+    } catch (err: any) {
+      console.error('Submission error:', err);
+      setError(err.message || 'Something went wrong. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -59,26 +84,41 @@ export const WaitlistForm: React.FC = () => {
                 <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
                   <div>
                     <label htmlFor="name" className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-1">Full Name</label>
-                    <input required type="text" id="name" className="w-full px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 font-medium text-base" placeholder="Dr. Sarah Jenkins" />
+                    <input required type="text" name="name" id="name" disabled={isLoading} className="w-full px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 font-medium text-base disabled:opacity-50 disabled:cursor-not-allowed" placeholder="Dr. Sarah Jenkins" />
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-1">Work Email</label>
-                    <input required type="email" id="email" className="w-full px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 font-medium text-base" placeholder="sarah@clinic.com" />
+                    <input required type="email" name="email" id="email" disabled={isLoading} className="w-full px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 font-medium text-base disabled:opacity-50 disabled:cursor-not-allowed" placeholder="sarah@clinic.com" />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                       <div>
                           <label htmlFor="practice" className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-1">Practice</label>
-                          <input required type="text" id="practice" className="w-full px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 font-medium text-base" placeholder="Name" />
+                          <input required type="text" name="practice" id="practice" disabled={isLoading} className="w-full px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 font-medium text-base disabled:opacity-50 disabled:cursor-not-allowed" placeholder="Name" />
                       </div>
                       <div>
                           <label htmlFor="city" className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-1">City</label>
-                          <input required type="text" id="city" className="w-full px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 font-medium text-base" placeholder="City" />
+                          <input required type="text" name="city" id="city" disabled={isLoading} className="w-full px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 font-medium text-base disabled:opacity-50 disabled:cursor-not-allowed" placeholder="City" />
                       </div>
                   </div>
                   
+                  {error && (
+                    <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-xs flex items-center gap-2">
+                        <AlertCircle size={14} />
+                        {error}
+                    </div>
+                  )}
+
                   <div className="pt-2">
-                    <Button fullWidth size="lg" type="submit" className="bg-brand-600 hover:bg-brand-500 text-white border-transparent font-bold h-12 md:h-14 rounded-xl shadow-lg shadow-brand-600/20 text-base md:text-lg">
-                        Join Waitlist <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    <Button fullWidth size="lg" type="submit" disabled={isLoading} className="bg-brand-600 hover:bg-brand-500 text-white border-transparent font-bold h-12 md:h-14 rounded-xl shadow-lg shadow-brand-600/20 text-base md:text-lg disabled:opacity-80 disabled:cursor-wait">
+                        {isLoading ? (
+                            <span className="flex items-center gap-2">
+                                <Loader2 size={18} className="animate-spin" /> Joining...
+                            </span>
+                        ) : (
+                            <span className="flex items-center gap-2 justify-center w-full">
+                                Join Waitlist <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                            </span>
+                        )}
                     </Button>
                   </div>
 
@@ -89,7 +129,7 @@ export const WaitlistForm: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="text-center py-10 md:py-20 relative z-10 flex flex-col items-center justify-center h-full min-h-[300px] md:min-h-[400px]">
+            <div className="text-center py-10 md:py-20 relative z-10 flex flex-col items-center justify-center h-full min-h-[300px] md:min-h-[400px] animate-fade-in-up">
               <div className="w-20 h-20 md:w-24 md:h-24 bg-brand-800 rounded-full flex items-center justify-center mb-6 md:mb-8 animate-bounce-slow border-4 border-brand-700 shadow-xl">
                 <Check className="text-white w-10 h-10 md:w-12 md:h-12" strokeWidth={4} />
               </div>
