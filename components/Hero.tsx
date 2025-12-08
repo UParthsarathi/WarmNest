@@ -246,18 +246,6 @@ export const Hero: React.FC = () => {
                     </div>
                 </div>
              </div>
-
-             {/* Floating Connectivity Badge */}
-             <div className="hidden lg:flex absolute -right-6 top-8 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl pl-3 pr-5 py-3 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)] border border-white/50 dark:border-white/10 items-center gap-3 animate-float-reverse ring-1 ring-black/5 dark:ring-white/5 transition-colors duration-500">
-                 <div className="bg-emerald-50 dark:bg-emerald-500/10 p-2 rounded-full text-emerald-600 dark:text-emerald-500 relative">
-                    <Wifi size={16} />
-                    <span className="absolute top-0 right-0 w-2 h-2 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900"></span>
-                 </div>
-                 <div>
-                     <div className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Status</div>
-                     <div className="text-xs font-bold text-slate-800 dark:text-slate-200">Encrypted</div>
-                 </div>
-             </div>
           </div>
 
         </div>
