@@ -6,20 +6,23 @@ import { Features } from './components/Features';
 import { BiosignalSection } from './components/BiosignalSection';
 import { WaitlistForm } from './components/WaitlistForm';
 import { Footer } from './components/Footer';
+import { ThemeProvider } from './components/ThemeContext';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 selection:bg-brand-200 selection:text-brand-900">
-      <Navbar />
-      <main>
-        <Hero />
-        <ProblemSection />
-        <Features />
-        <BiosignalSection />
-        <WaitlistForm />
-      </main>
-      <Footer />
-    </div>
+    <ThemeProvider>
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white transition-colors duration-300 selection:bg-brand-500/30 selection:text-brand-800 dark:selection:bg-brand-900 dark:selection:text-brand-100">
+        <Navbar />
+        <main>
+          <Hero />
+          <ProblemSection />
+          <Features />
+          <BiosignalSection />
+          <WaitlistForm />
+        </main>
+        <Footer />
+      </div>
+    </ThemeProvider>
   );
 }
 
